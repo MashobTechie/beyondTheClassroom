@@ -89,26 +89,26 @@
     return `
   <footer class="grain bg-night text-paper/70 overflow-hidden">
     <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-10">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-white/10">
-        <div class="md:col-span-6 space-y-5">
-          <div class="flex items-center gap-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 pb-14 border-b border-white/10">
+        <div class="md:col-span-7 lg:col-span-6 space-y-6">
+          <a href="index.html" class="inline-flex items-center gap-3">
             <div class="w-10 h-10 rounded-[11px] bg-paper text-ink flex items-center justify-center font-serif italic text-lg">BC</div>
             <div>
               <p class="text-paper font-semibold tracking-[0.14em] uppercase text-[13px]">Beyond the Classroom</p>
               <p class="text-[12px] text-wine-glow mt-0.5">Favour James &middot; President-Elect, ASSON University of Ibadan</p>
             </div>
-          </div>
+          </a>
           <p class="text-[14px] text-paper/55 max-w-md leading-relaxed">
-            A living editorial portfolio dedicated to bridging statistical theory with real-world application, industry readiness, and mentorship for students of Statistics. For mentorship and collaboration; Contact: +2348101395065, Email: favourjames201@gmail.com
+            A living editorial portfolio dedicated to bridging statistical theory with real-world application, industry readiness, and mentorship for students of Statistics. For mentorship and collaboration; Contact: <a href="tel:+2348101395065" class="text-paper/80 underline decoration-white/20 underline-offset-4 hover:text-paper hover:decoration-white/60 transition-colors">+2348101395065</a>, Email: <a href="mailto:favourjames201@gmail.com" class="text-paper/80 underline decoration-white/20 underline-offset-4 hover:text-paper hover:decoration-white/60 transition-colors break-all">favourjames201@gmail.com</a>
           </p>
         </div>
 
-        <div class="md:col-span-3 space-y-4">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/40">Navigation</p>
-          <ul class="space-y-2.5 text-[14px]">
-            ${PAGES.map((p) => `<li><a href="${p.href}" class="text-paper/75 hover:text-paper transition-colors">${escapeHtml(p.footer)}</a></li>`).join("")}
+        <nav class="md:col-span-5 lg:col-span-5 lg:col-start-8" aria-label="Footer">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/40 mb-5">Navigation</p>
+          <ul class="grid grid-cols-2 gap-x-8 gap-y-3.5 text-[14px]">
+            ${PAGES.map((p) => `<li><a href="${p.href}" class="group inline-flex items-center gap-1.5 text-paper/75 hover:text-paper transition-colors">${escapeHtml(p.footer)}<span class="arr-right opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-wine-glow" aria-hidden="true">&rarr;</span></a></li>`).join("")}
           </ul>
-        </div>
+        </nav>
 
         <!-- Portfolio Updates (hidden for now; remove these comment markers to bring the Manage / Add Content button back)
         <div class="md:col-span-3 space-y-4">
@@ -121,9 +121,9 @@
         -->
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-paper/40 text-center sm:text-left">
+      <div class="pt-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-5 text-[12px] text-paper/40 text-center sm:text-left">
         <p>&copy; <span id="currentYear">2026</span> Beyond the Classroom &middot; Favour James, President-Elect, ASSON University of Ibadan.</p>
-        <p>Built as a living, single-file portfolio for continuous updates.</p>
+        <a href="#top" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 text-paper/60 hover:text-paper hover:border-white/30 transition-colors">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
 
       <p aria-hidden="true" class="mt-12 font-serif italic leading-[0.85] tracking-[-0.03em] text-[clamp(2.5rem,11.2vw,10.5rem)] text-white/[0.05] whitespace-nowrap select-none -mb-4">Beyond the Classroom</p>
