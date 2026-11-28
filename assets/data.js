@@ -6,6 +6,10 @@
  * Post, Webinar, Professor Interview, or Event, paste a new object into the
  * matching array below. The "Manage / Add Content" button in the footer
  * generates the exact snippet for you.
+ *
+ * Optional for posts: `image` (path without size, e.g. "images/posts/name",
+ * with name-480.webp and name-960.webp square files) and `imageAlt`.
+ * A post with an image is shown as a wide featured card.
  * =========================================================================
  */
 const SITE_DATA = {
@@ -19,7 +23,9 @@ const SITE_DATA = {
       title: "Bridging the Gap Between Classroom Theory and Workplace Practice",
       category: "Practical Application",
       excerpt: "Favour James in conversation with Temitope Waheeb, Esri Young Scholar'26 and Founder of GeoDev Lab Africa, on carrying classroom theory into workplace practice.",
-      url: "https://lnkd.in/p/drxYm22X"
+      url: "https://lnkd.in/p/drxYm22X",
+      image: "images/posts/bridging-the-gap",
+      imageAlt: "Beyond The Classroom flyer: Favour James, President-Elect, Association of Statistics Students, UI, and Temitope Waheeb, Esri Young Scholar'26, Founder, GeoDev Lab Africa"
     },
     {
       title: "Industrial Training Is Not About Filling Your Logbook. It Is About Hijacking Knowledge",
