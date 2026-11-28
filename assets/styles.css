@@ -1,0 +1,142 @@
+/* Beyond the Classroom: shared components & motion.
+   Tailwind utilities (CDN) load after this file, so utilities override these. */
+
+:root {
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ink: #17130F; --ink-soft: #5B524B; --ink-faint: #8A8079;
+  --wine: #6B2E35; --wine-glow: #E6BDB6;
+  --line: rgba(23, 19, 15, .09);
+  --shadow-soft: 0 1px 2px rgba(23,19,15,.04), 0 8px 24px -12px rgba(23,19,15,.10);
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { font-feature-settings: "ss01", "cv11"; text-rendering: optimizeLegibility; }
+::selection { background: rgba(107, 46, 53, .16); color: var(--ink); }
+.text-balance { text-wrap: balance; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Type ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .75rem;
+  font-family: "Geist Mono", ui-monospace, monospace; font-size: 11.5px;
+  text-transform: uppercase; letter-spacing: .18em; color: var(--wine);
+}
+.eyebrow::before { content: ""; display: block; width: 1.25rem; height: 1px; background: currentColor; opacity: .6; }
+.eyebrow-dark { color: var(--wine-glow); }
+.h-display { font-weight: 500; letter-spacing: -.045em; line-height: .98; font-size: clamp(2.6rem, 6.4vw, 5.4rem); color: var(--ink); }
+.h2 { font-weight: 500; letter-spacing: -.038em; line-height: 1.02; font-size: clamp(2.1rem, 4.6vw, 3.6rem); color: var(--ink); }
+.label { font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-faint); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; font-weight: 500; font-size: 14.5px; line-height: 1.2;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease), transform .2s var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { padding: .9rem 1.5rem; background: var(--ink); color: #fff; box-shadow: var(--shadow-soft); }
+.btn-ghost { padding: .9rem 1.5rem; background: #fff; color: var(--ink); border: 1px solid rgba(23,19,15,.14); }
+@media (hover: hover) {
+  .btn-primary:hover { background: var(--wine); }
+  .btn-ghost:hover { border-color: rgba(23,19,15,.38); }
+}
+
+/* ---------- Surfaces ---------- */
+.card { background: #fff; border: 1px solid rgba(23,19,15,.08); border-radius: 20px; box-shadow: var(--shadow-soft); }
+.field {
+  width: 100%; padding: .65rem 1rem; border-radius: .75rem; background: #fff;
+  border: 1px solid rgba(23,19,15,.15); color: var(--ink); font-size: 16px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field::placeholder { color: var(--ink-faint); }
+.field:focus { outline: none; border-color: rgba(107,46,53,.5); box-shadow: 0 0 0 3px rgba(107,46,53,.14); }
+@media (min-width: 640px) { .field { font-size: 14px; } }
+
+/* Film grain, static, cheap */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Header ---------- */
+#siteHeader { view-transition-name: site-header; }
+#siteHeader.is-scrolled, body:not([data-page="home"]) #siteHeader {
+  background: rgba(255,255,255,.84); border-color: rgba(23,19,15,.08);
+  backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+.nav-link[aria-current="page"] { background: var(--ink); color: #fff; }
+.mobile-nav-link[aria-current="page"] { background: #fff; color: var(--wine); }
+
+/* ---------- Page transitions (cross-document, progressive) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .22s var(--ease) both; }
+::view-transition-new(root) { animation: vt-in .38s var(--ease) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Entrance & reveal ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.js .hero-in { opacity: 0; animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 90ms + 100ms); }
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Headline mask reveal (words rise from behind a mask) ---------- */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .07em .12em; margin: 0 -.07em -.12em; }
+.split .wi { display: inline-block; }
+.js .split .wi { transform: translate3d(0, 110%, 0); transition: transform 1s var(--ease); transition-delay: calc(var(--wi) * 55ms + 80ms); }
+.js .split.in .wi { transform: none; }
+
+/* ---------- Scroll-lit text ---------- */
+.lit .lw { opacity: .14; transition: opacity .35s var(--ease); }
+.lit .lw.on { opacity: 1; }
+
+/* ---------- Scale-in portrait ---------- */
+[data-scale] { transform-origin: 50% 80%; will-change: transform; }
+
+/* ---------- Pinned archive shelf (large screens only, enabled by JS) ---------- */
+#shelf.pinned #shelfSticky { position: sticky; top: 0; height: 100vh; }
+#shelf.pinned #postsPreview { overflow: visible; scroll-snap-type: none; will-change: transform; }
+
+/* ---------- Clip reveal (About portrait) ---------- */
+.js .clip-reveal { clip-path: inset(12% 9% 12% 9% round 28px); transition: clip-path 1.3s var(--ease); }
+.js .clip-reveal.in { clip-path: inset(0 0 0 0 round 28px); }
+
+/* ---------- Lite mode: Data Saver / 2G. Skip costly effects. ---------- */
+.lite .grain::after { display: none; }
+.lite *, .lite *::before, .lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.lite #siteHeader.is-scrolled, .lite body:not([data-page="home"]) #siteHeader { background: rgba(255,255,255,.97); }
+.lite .js .hero-in, .lite.js .hero-in { animation-duration: .4s; filter: none; }
+
+/* ---------- Small details ---------- */
+@keyframes ping { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
+.live-dot { position: relative; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 999px; background: currentColor; animation: ping 2.4s var(--ease) infinite; }
+
+.arr, .arr-down, .arr-right { display: inline-block; transition: transform .35s var(--ease); }
+@media (hover: hover) {
+  .group:hover .arr, a:hover > .arr { transform: translate(2px, -2px); }
+  a:hover > .arr-down { transform: translateY(2px); }
+  a:hover > .arr-right, .group:hover .arr-right { transform: translateX(4px); }
+}
+
+.cat { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border-radius: 999px; font-size: 11.5px; font-weight: 500; letter-spacing: .01em; }
+.cat::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+.cat-career { color: #6B2E35; background: rgba(107,46,53,.07); }
+.cat-practical { color: #2F4A6B; background: rgba(47,74,107,.07); }
+.cat-academic { color: #4F6233; background: rgba(79,98,51,.08); }
+.cat-projects { color: #94631F; background: rgba(148,99,31,.08); }
+.cat-default { color: #5B524B; background: rgba(23,19,15,.05); }
+
+.about-photo img { transition: transform 1.4s var(--ease); }
+@media (hover: hover) { .about-photo:hover img { transform: scale(1.025); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-in, .js .reveal { opacity: 1 !important; transform: none !important; animation: none !important; filter: none !important; transition: none !important; }
+  .live-dot::after { animation: none; }
+  .js .split .wi { transform: none; transition: none; }
+  .js .clip-reveal { clip-path: none; transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  html { scroll-behavior: auto; }
+}
