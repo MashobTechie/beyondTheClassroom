@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the Classroom | Favour James</title>
+  <meta name="description" content="Beyond the Classroom- A growing library of real talk for Statistics students on specialization, applying theory, and building a career with what you're already learning in class." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Beyond the Classroom" />
+  <meta property="og:title" content="Beyond the Classroom | Favour James" />
+  <meta property="og:description" content="Beyond the Classroom- A growing library of real talk for Statistics students on specialization, applying theory, and building a career with what you're already learning in class." />
+  <meta property="og:image" content="/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Beyond the Classroom: Bridging Theory &amp; Real-World Impact. Favour James, ASSON, University of Ibadan." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>(function(d){d.classList.add("js");var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))d.classList.add("lite");})(document.documentElement);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script>if(!document.documentElement.classList.contains("lite")){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap";document.head.appendChild(l);}</script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap" /></noscript>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/tailwind.css" />
+</head>
+<body data-page="home" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
+
+  <main id="top">
+    <!-- ============================== HERO: exactly one screen; chart fills the space below the text, edge to edge ============================== -->
+    <section class="relative grain overflow-hidden -mt-[72px] pt-[72px] flex flex-col min-h-[100svh]">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(80% 50% at 50% 100%, rgba(107,46,53,.11), transparent 70%), linear-gradient(180deg, #FFFFFF 0%, #FBF9F6 100%);"></div>
+      <!-- Live distribution: samples rain across the whole hero and funnel into the bell (drawn behind the text) -->
+      <canvas id="bellCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none" style="-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 160px);mask-image:linear-gradient(to bottom,transparent 0,#000 160px)"></canvas>
+
+      <div id="heroInner" class="relative z-10 flex-none my-auto flex flex-col w-full max-w-7xl mx-auto px-5 sm:px-8 pt-[clamp(1.25rem,5vh,4.5rem)] text-center will-change-transform">
+        <div>
+          <div class="hero-in inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-paper border border-ink/10 shadow-soft" style="--d:0">
+            <span class="live-dot w-1.5 h-1.5 rounded-full bg-wine text-wine"></span>
+            <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">WELCOME</span>
+          </div>
+        </div>
+
+        <h1 data-split class="hero-in mt-[clamp(1rem,3vh,1.75rem)] mx-auto max-w-5xl font-medium tracking-[-0.045em] leading-[0.98] text-ink text-[clamp(2.35rem,min(7.2vw,8.6vh),6.1rem)] text-balance" style="--d:1">
+          Beyond the Classroom:
+          <span class="font-serif italic font-normal tracking-[-0.015em] text-wine">Bridging Theory</span>
+          &amp; <span class="whitespace-nowrap">Real-World</span> Impact.
+        </h1>
+
+        <p class="hero-in mt-[clamp(0.9rem,2.8vh,1.75rem)] mx-auto max-w-xl text-[16.5px] sm:text-[clamp(16px,2.1vh,19px)] leading-relaxed text-ink-soft text-balance" style="--d:2">
+         A growing library of real talk for students on specialization, applying theory, and building a career with what you're already learning in class.
+        </p>
+
+        <div class="hero-in mt-[clamp(1.1rem,3.4vh,2.25rem)] flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3" style="--d:3">
+          <a href="archive.html" class="btn btn-primary">
+            <span>Explore the Archive</span>
+            <span class="arr-right" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg></span>
+          </a>
+          <a href="about.html" class="btn btn-ghost">
+            <span>Read the Mission</span>
+            <span class="arr-right text-wine" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Chart: grows to fill whatever height is left, full bleed -->
+      <div id="bellArea" aria-hidden="true" class="relative flex-[1_1_0%] min-h-[150px] sm:min-h-[160px] max-h-[440px] mt-[clamp(0.75rem,2.5vh,2rem)]">
+      </div>
+
+      <!-- Stats bar sits on the chart's baseline (tablet and up) -->
+      <div class="relative z-10 hidden sm:block border-t border-ink/10 bg-paper/60">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 text-left">
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pr-4 lg:pr-6">
+              <p id="statEssaysCount" data-stat-count class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-wine">17+</p>
+              <p class="mt-1 label">Written Contents</p>
+            </div>
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pl-5 lg:px-6 border-l border-ink/10">
+              <p class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-ink">Series 01</p>
+              <p class="mt-1 label">Virtual Webinars</p>
+            </div>
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pr-4 lg:px-6 border-t lg:border-t-0 lg:border-l border-ink/10">
+              <p class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-ink">Professional</p>
+              <p class="mt-1 label"> Dialogues</p>
+            </div>
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pl-5 lg:px-6 border-t lg:border-t-0 border-l border-ink/10">
+              <p class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-ink"> &rarr; Industry</p>
+              <p class="mt-1 label">Career Roadmaps</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phones: stats sit just below the hero so the chart gets the screen -->
+    <section class="sm:hidden bg-paper border-b border-ink/[0.07]">
+      <div class="">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 text-left">
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pr-4 lg:pr-6">
+              <p data-stat-count class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-wine">17+</p>
+              <p class="mt-1 label">Written Contents</p>
+            </div>
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pl-5 lg:px-6 border-l border-ink/10">
+              <p class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-ink">Series 01</p>
+              <p class="mt-1 label">Virtual Webinars</p>
+            </div>
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pr-4 lg:px-6 border-t lg:border-t-0 lg:border-l border-ink/10">
+              <p class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-ink">Professional</p>
+              <p class="mt-1 label"> Dialogues</p>
+            </div>
+            <div class="py-5 sm:py-[clamp(0.9rem,2.4vh,1.6rem)] pl-5 lg:px-6 border-t lg:border-t-0 border-l border-ink/10">
+              <p class="font-medium tracking-[-0.03em] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-ink"> &rarr; Industry</p>
+              <p class="mt-1 label">Career Roadmaps</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PILLARS (doorways) ============================== -->
+    <section class="py-20 sm:py-28 bg-paper border-t border-ink/[0.07]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div id="pillarsRow" class="no-scrollbar flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pb-2 md:pb-0 [&>*]:w-[84%] [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-auto">
+          <a href="archive.html" class="reveal group card flex flex-col p-7 sm:p-8 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:shadow-lift hover:border-ink/[0.16]" style="--d:0">
+            <div class="flex items-center justify-between mb-12">
+              <div class="w-11 h-11 rounded-full border border-ink/15 text-wine flex items-center justify-center transition-colors duration-500 group-hover:bg-wine group-hover:text-paper group-hover:border-wine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+              </div>
+              <p class="label">Pillar 01</p>
+            </div>
+            <h3 class="text-[21px] font-medium tracking-[-0.02em] text-ink mb-3">Written Contents &amp; Insights</h3>
+            <p class="text-[14.5px] text-ink-soft leading-relaxed">A curated library of for research contents, SIWES playbooks, and course breakdowns connecting lecture concepts to industry reality.</p>
+            <span class="mt-auto pt-8 text-ink-faint group-hover:text-wine transition-colors" aria-hidden="true"><span class="arr-right"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg></span></span>
+          </a>
+
+          <a href="webinars.html" class="reveal group card flex flex-col p-7 sm:p-8 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:shadow-lift hover:border-ink/[0.16]" style="--d:1">
+            <div class="flex items-center justify-between mb-12">
+              <div class="w-11 h-11 rounded-full border border-ink/15 text-wine flex items-center justify-center transition-colors duration-500 group-hover:bg-wine group-hover:text-paper group-hover:border-wine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+              </div>
+              <p class="label">Pillar 02</p>
+            </div>
+            <h3 class="text-[21px] font-medium tracking-[-0.02em] text-ink mb-3">Virtual Webinars &amp; Workshops</h3>
+            <p class="text-[14.5px] text-ink-soft leading-relaxed">Interactive online sessions and recorded bootcamps focused on breaking down classroom concepts, building portfolios, internship readiness, and transitioning into industry roles.</p>
+            <span class="mt-auto pt-8 text-ink-faint group-hover:text-wine transition-colors" aria-hidden="true"><span class="arr-right"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg></span></span>
+          </a>
+
+          <a href="interviews.html" class="reveal group card flex flex-col p-7 sm:p-8 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:shadow-lift hover:border-ink/[0.16]" style="--d:2">
+            <div class="flex items-center justify-between mb-12">
+              <div class="w-11 h-11 rounded-full border border-ink/15 text-wine flex items-center justify-center transition-colors duration-500 group-hover:bg-wine group-hover:text-paper group-hover:border-wine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+              </div>
+              <p class="label">Pillar 03</p>
+            </div>
+            <h3 class="text-[21px] font-medium tracking-[-0.02em] text-ink mb-3">Interviews with Lecturers &amp; Industry professionals</h3>
+            <p class="text-[14.5px] text-ink-soft leading-relaxed">Candid, long-form interviews with lecturers and industry mentors, unlocking career stories, research pathways, and timeless advice.</p>
+            <span class="mt-auto pt-8 text-ink-faint group-hover:text-wine transition-colors" aria-hidden="true"><span class="arr-right"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg></span></span>
+          </a>
+        </div>
+          <div class="scroller-ui mt-6 sm:mt-8 flex items-center gap-4 md:hidden" data-scroller="pillarsRow" aria-hidden="false">
+            <span class="label tabular-nums shrink-0" data-scroller-count>01 / 01</span>
+            <div class="relative flex-1 h-[2px] rounded-full bg-ink/10 overflow-hidden"><div data-scroller-bar class="absolute inset-0 bg-wine origin-left" style="transform:scaleX(0)"></div></div>
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
+              <button type="button" data-scroller-prev class="w-11 h-11 rounded-full border border-ink/15 bg-paper text-ink flex items-center justify-center transition-all duration-300 hover:bg-ink hover:text-paper hover:border-ink disabled:opacity-30 disabled:pointer-events-none" aria-label="Previous cards">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 12H5m0 0l6 6m-6-6l6-6" /></svg>
+              </button>
+              <button type="button" data-scroller-next class="w-11 h-11 rounded-full border border-ink/15 bg-paper text-ink flex items-center justify-center transition-all duration-300 hover:bg-ink hover:text-paper hover:border-ink disabled:opacity-30 disabled:pointer-events-none" aria-label="Next cards">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg>
+              </button>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- ============================== FOUNDER STATEMENT (scroll-lit) ============================== -->
+    <section id="statement" class="py-24 sm:py-36 bg-paper-light border-y border-ink/[0.07] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-4">
+          <div data-scale class="rounded-[26px] bg-ink p-2 shadow-lift max-w-[230px] sm:max-w-[340px] mx-auto lg:mx-0">
+            <div class="about-photo relative overflow-hidden rounded-[20px]">
+              <img src="images/favour-james-960.webp" srcset="images/favour-james-480.webp 480w, images/favour-james-960.webp 960w" sizes="(min-width: 1024px) 340px, (min-width: 640px) 360px, 260px" width="960" height="1706" loading="lazy" decoding="async" alt="Favour James, President of ASSON, University of Ibadan" class="w-full aspect-[4/5] object-cover object-top" />
+              <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/55 to-transparent"></div>
+              <div class="absolute left-4 bottom-4 inline-flex items-center px-3.5 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[14px] font-medium">Favour James</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-8">
+          <p class="eyebrow reveal mb-7">Founder&rsquo;s Note</p>
+          <p data-lit class="font-serif italic text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[1.08] tracking-[-0.015em] text-ink">&ldquo;Your degree gives you a foundation, but you still have to decide what direction you want to build on that foundation.&rdquo;</p>
+          <p class="reveal mt-8 text-[15px] leading-relaxed text-ink-soft max-w-md"><strong class="text-ink font-semibold">President, </strong>Association of Statistics Students of Nigeria (ASSON), University of Ibadan</p>
+          <div class="reveal mt-9" style="--d:1">
+            <a href="about.html" class="btn btn-ghost">
+              <span>Read the Mission</span>
+              <span class="arr-right text-wine" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ARCHIVE SHELF (pins + slides sideways on desktop) ============================== -->
+    <section id="shelf" class="relative bg-paper">
+      <div id="shelfSticky" class="flex flex-col justify-center py-20 sm:py-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 w-full">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 sm:mb-12">
+            <div class="max-w-2xl">
+              <p class="eyebrow reveal mb-5">Curated LinkedIn Repository</p>
+              <h2 data-split class="h2 reveal" style="--d:1">Written Content Archive</h2>
+              <p class="reveal text-ink-soft mt-5 text-[16.5px] leading-relaxed max-w-xl" style="--d:2">Practical reflections, academic strategies, and hands-on projects published to guide students beyond lecture notes.</p>
+            </div>
+            <div class="reveal" style="--d:2">
+              <a href="archive.html" class="btn btn-primary">
+                <span>Explore the Archive</span>
+                <span class="arr-right" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg></span>
+              </a>
+            </div>
+          </div>
+          <div id="postsPreview" class="no-scrollbar flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 sm:-mx-8 sm:px-8 pb-2 [&>*]:w-[84%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[360px] lg:[&>*]:w-[380px]"></div>
+          <div class="scroller-ui mt-6 sm:mt-8 flex items-center gap-4 " data-scroller="postsPreview" aria-hidden="false">
+            <span class="label tabular-nums shrink-0" data-scroller-count>01 / 01</span>
+            <div class="relative flex-1 h-[2px] rounded-full bg-ink/10 overflow-hidden"><div data-scroller-bar class="absolute inset-0 bg-wine origin-left" style="transform:scaleX(0)"></div></div>
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
+              <button type="button" data-scroller-prev class="w-11 h-11 rounded-full border border-ink/15 bg-paper text-ink flex items-center justify-center transition-all duration-300 hover:bg-ink hover:text-paper hover:border-ink disabled:opacity-30 disabled:pointer-events-none" aria-label="Previous cards">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 12H5m0 0l6 6m-6-6l6-6" /></svg>
+              </button>
+              <button type="button" data-scroller-next class="w-11 h-11 rounded-full border border-ink/15 bg-paper text-ink flex items-center justify-center transition-all duration-300 hover:bg-ink hover:text-paper hover:border-ink disabled:opacity-30 disabled:pointer-events-none" aria-label="Next cards">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

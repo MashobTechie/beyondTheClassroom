@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Written Archive | Beyond the Classroom</title>
+  <meta name="description" content="Practical reflections, academic strategies, and hands-on projects published to guide students beyond lecture notes." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Beyond the Classroom" />
+  <meta property="og:title" content="Written Archive | Beyond the Classroom" />
+  <meta property="og:description" content="Practical reflections, academic strategies, and hands-on projects published to guide students beyond lecture notes." />
+  <meta property="og:image" content="/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Beyond the Classroom: Bridging Theory &amp; Real-World Impact. Favour James, ASSON, University of Ibadan." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>(function(d){d.classList.add("js");var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))d.classList.add("lite");})(document.documentElement);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script>if(!document.documentElement.classList.contains("lite")){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap";document.head.appendChild(l);}</script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap" /></noscript>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/tailwind.css" />
+</head>
+<body data-page="archive" class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
+
+  <main id="top">
+    <section class="relative grain overflow-hidden bg-paper border-b border-ink/[0.07]">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-[1]" style="background: radial-gradient(55% 80% at 100% 0%, rgba(107,46,53,.07), transparent 70%), linear-gradient(180deg,#FFFFFF,#FBF9F6);"></div>
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div class="max-w-4xl">
+          <p class="eyebrow  hero-in" style="--d:0">Curated LinkedIn Repository</p>
+          <h1 data-split class="h-display  hero-in mt-6 text-balance" style="--d:1">Written Content Archive</h1>
+          <p class="hero-in mt-6 max-w-2xl text-[17px] sm:text-[19px] leading-relaxed text-ink-soft" style="--d:2">Practical reflections, academic strategies, and hands-on projects published to guide students beyond lecture notes.</p>
+        </div>
+        <div class="hero-in w-full lg:w-[340px] shrink-0" style="--d:3">
+          <label for="archiveSearch" class="sr-only">Search articles</label>
+          <div class="relative">
+            <svg class="w-[18px] h-[18px] text-ink-faint absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-5.2-5.2m2.2-5.3a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z" /></svg>
+            <input id="archiveSearch" type="search" placeholder="Search essays, topics, tools..." class="w-full pl-11 pr-4 py-3.5 rounded-full bg-paper border border-ink/[0.12] text-base sm:text-[14px] text-ink placeholder:text-ink-faint shadow-soft focus:outline-none focus:ring-4 focus:ring-wine/10 focus:border-wine/40 transition-all" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-16 bg-paper-light">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div id="categoryFilters" class="no-scrollbar flex flex-nowrap sm:flex-wrap items-center gap-2 mb-8 -mx-5 px-5 sm:mx-0 sm:px-0 overflow-x-auto snap-x" role="tablist" aria-label="Filter articles by category"></div>
+
+        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint mb-7 pb-4 border-b border-ink/[0.08]">
+          <span id="archiveResultCount">Showing 17 articles</span>
+          <span class="hidden sm:inline">Click any card to read the full post on LinkedIn</span>
+        </div>
+
+        <div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="emptyPostsState" class="hidden text-center py-20 px-6 rounded-[24px] bg-paper border border-dashed border-ink/15">
+          <p class="text-[22px] font-medium tracking-[-0.02em] text-ink mb-2">No matching essays found</p>
+          <p class="text-sm text-ink-soft mb-6">Try adjusting your search keywords or switching back to all categories.</p>
+          <button id="resetFiltersBtn" type="button" class="btn px-5 py-2.5 bg-ink text-paper hover:bg-wine text-sm">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
