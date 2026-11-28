@@ -10,11 +10,17 @@
  */
 const SITE_DATA = {
   // -------------------------------------------------------------------------
-  // 1. WRITTEN CONTENT ARCHIVE (All 17 Curated LinkedIn Posts)
+  // 1. WRITTEN CONTENT ARCHIVE (All 18 Curated LinkedIn Posts)
   // Categories: "Career & Direction" | "Practical Application" |
   //             "Academic Strategy"  | "Projects & Tools"
   // -------------------------------------------------------------------------
   posts: [
+    {
+      title: "Bridging the Gap Between Classroom Theory and Workplace Practice",
+      category: "Practical Application",
+      excerpt: "Favour James in conversation with Temitope Waheeb, Esri Young Scholar'26 and Founder of GeoDev Lab Africa, on carrying classroom theory into workplace practice.",
+      url: "https://lnkd.in/p/drxYm22X"
+    },
     {
       title: "Industrial Training Is Not About Filling Your Logbook. It Is About Hijacking Knowledge",
       category: "Career & Direction",
