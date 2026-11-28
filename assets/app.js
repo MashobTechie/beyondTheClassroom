@@ -651,10 +651,38 @@
     }
   }
 
+  // A post with an `image` becomes a featured card: on sm+ it is double width
+  // with the full square flyer on the left; on phones the flyer sits on top,
+  // cropped to its lower part (portraits and names; the headline is the h3).
+  function postCover(post) {
+    const base = escapeHtml(post.image);
+    return `
+        <div class="post-cover relative overflow-hidden bg-ink/[0.04] aspect-[5/4] sm:aspect-square">
+          <img src="${base}-480.webp" srcset="${base}-480.webp 480w, ${base}-960.webp 960w" sizes="(min-width: 640px) 400px, 90vw"
+            width="960" height="960" loading="lazy" decoding="async" alt="${escapeHtml(post.imageAlt || "")}"
+            class="absolute inset-0 w-full h-full object-cover object-bottom sm:object-center" />
+        </div>`;
+  }
+
   function postCard(post, i) {
     const indexLabel = String(post.originalIndex).padStart(2, "0");
+    const lift = "transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:shadow-lift hover:border-ink/[0.16]";
+    if (post.image) {
+      return `
+      <article class="reveal group card post-featured overflow-hidden grid sm:grid-cols-2 ${lift}" style="--d:${i % 3}">
+        ${postCover(post)}
+        ${postBody(post, indexLabel, "p-6 sm:p-7")}
+      </article>`;
+    }
     return `
-      <article class="reveal group card flex flex-col justify-between p-6 sm:p-7 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:shadow-lift hover:border-ink/[0.16]" style="--d:${i % 3}">
+      <article class="reveal group card flex flex-col ${lift}" style="--d:${i % 3}">
+        ${postBody(post, indexLabel, "p-6 sm:p-7 flex-1")}
+      </article>`;
+  }
+
+  function postBody(post, indexLabel, pad) {
+    return `
+      <div class="flex flex-col justify-between ${pad}">
         <div>
           <div class="flex items-center justify-between gap-3 mb-6">
             <span class="${getCategoryBadgeClasses(post.category)}">${escapeHtml(post.category)}</span>
@@ -671,7 +699,7 @@
             <span>Read on LinkedIn</span><span aria-hidden="true" class="arr">&#8599;</span>
           </a>
         </div>
-      </article>`;
+      </div>`;
   }
 
   function withIndex(posts) { return posts.map((post, idx) => ({ ...post, originalIndex: idx + 1 })); }

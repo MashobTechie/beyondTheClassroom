@@ -99,6 +99,14 @@ body { font-feature-settings: "ss01", "cv11"; text-rendering: optimizeLegibility
 #shelf.pinned #shelfSticky { position: sticky; top: 0; height: 100vh; }
 #shelf.pinned #postsPreview { overflow: visible; scroll-snap-type: none; will-change: transform; }
 
+/* ---------- Featured post (has a flyer image) ---------- */
+.post-cover img { transition: transform 1.2s var(--ease); }
+@media (hover: hover) { .post-featured:hover .post-cover img { transform: scale(1.03); } }
+@media (min-width: 768px) { #postsGrid > .post-featured { grid-column: span 2; } }
+@media (max-width: 639px) { #postsPreview { align-items: flex-start; } }
+@media (min-width: 640px) { #postsPreview > .post-featured { width: 720px; } }
+@media (min-width: 1024px) { #postsPreview > .post-featured { width: 760px; } }
+
 /* ---------- Clip reveal (About portrait) ---------- */
 .js .clip-reveal { clip-path: inset(12% 9% 12% 9% round 28px); transition: clip-path 1.3s var(--ease); }
 .js .clip-reveal.in { clip-path: inset(0 0 0 0 round 28px); }
