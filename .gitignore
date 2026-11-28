@@ -1,0 +1,19 @@
+# Dependencies (reinstall with: npm install)
+node_modules/
+
+# Vercel local config
+.vercel/
+
+# Environment files (none used today; never commit secrets)
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
