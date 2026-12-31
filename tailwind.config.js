@@ -8,6 +8,7 @@ module.exports = {
         paper: { DEFAULT: "#FFFFFF", light: "#F8F6F2", deep: "#F1EDE7" },
         ink: { DEFAULT: "#17130F", soft: "#5B524B", faint: "#8A8079" },
         wine: { DEFAULT: "#6B2E35", light: "#8E4A50", tint: "#F4E9E6", glow: "#E6BDB6" },
+        copper: { DEFAULT: "#BE7238", deep: "#80481F", tint: "#F7EBDF" },
         night: { DEFAULT: "#15110F", 2: "#201916" }
       },
       fontFamily: {

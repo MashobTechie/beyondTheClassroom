@@ -10,7 +10,8 @@
     { key: "archive", href: "archive.html", nav: "Written Archive", footer: "Written Archive" },
     { key: "webinars", href: "webinars.html", nav: "Webinars & Videos", footer: "Webinars & Videos" },
     { key: "interviews", href: "interviews.html", nav: "Interviews", footer: "Professor Interviews" },
-    { key: "events", href: "events.html", nav: "Events", footer: "Events & Roadmap" }
+    { key: "events", href: "events.html", nav: "Events", footer: "Events & Roadmap" },
+    { key: "announcements", href: "announcements.html", nav: "Announcements", footer: "Announcements" }
   ];
 
   const CATEGORIES = ["All", "Career & Direction", "Practical Application", "Academic Strategy", "Projects & Tools"];
@@ -66,15 +67,15 @@
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-paper-light/80 border border-ink/[0.07]" aria-label="Primary Navigation">
-          ${PAGES.map((p) => `<a href="${p.href}" class="nav-link px-3.5 py-1.5 rounded-full text-[13.5px] text-ink-soft hover:text-ink hover:bg-ink/[0.05] transition-colors"${current(p.key)}>${escapeHtml(p.nav)}</a>`).join("")}
+        <nav class="hidden xl:flex items-center gap-0.5 p-1 rounded-full bg-paper-light/80 border border-ink/[0.07]" aria-label="Primary Navigation">
+          ${PAGES.map((p) => `<a href="${p.href}" class="nav-link px-3.5 py-1.5 rounded-full text-[13.5px] text-ink-soft hover:text-ink hover:bg-ink/[0.05] transition-colors"${current(p.key)}>${escapeHtml(p.nav)}${newDot(p.key)}</a>`).join("")}
         </nav>
 
         <div class="flex items-center gap-2">
           <a href="archive.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-paper text-[13px] font-medium hover:bg-wine transition-colors">
             <span>Read Contents</span><span aria-hidden="true" class="arr-down">&darr;</span>
           </a>
-          <button id="mobileMenuBtn" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/10 bg-paper text-ink hover:bg-paper-light focus:outline-none focus-visible:ring-2 focus-visible:ring-wine/30" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <button id="mobileMenuBtn" type="button" class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/10 bg-paper text-ink hover:bg-paper-light focus:outline-none focus-visible:ring-2 focus-visible:ring-wine/30" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
             <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8h16M4 16h16" /></svg>
             <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
@@ -82,9 +83,9 @@
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden lg:hidden bg-paper-light/95 backdrop-blur-xl border-t border-ink/[0.07] px-5 pt-3 pb-6 space-y-1">
+    <div id="mobileMenu" class="hidden xl:hidden bg-paper-light/95 backdrop-blur-xl border-t border-ink/[0.07] px-5 pt-3 pb-6 space-y-1">
       <a href="index.html" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 rounded-2xl text-[15px] text-ink hover:bg-paper transition-colors"${current("home")}>Home <span class="arr-right text-ink-faint" aria-hidden="true">&rarr;</span></a>
-      ${PAGES.map((p) => `<a href="${p.href}" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 rounded-2xl text-[15px] text-ink hover:bg-paper transition-colors"${current(p.key)}>${escapeHtml(p.nav)} <span class="arr-right text-ink-faint" aria-hidden="true">&rarr;</span></a>`).join("")}
+      ${PAGES.map((p) => `<a href="${p.href}" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 rounded-2xl text-[15px] text-ink hover:bg-paper transition-colors"${current(p.key)}><span>${escapeHtml(p.nav)}${newDot(p.key)}</span> <span class="arr-right text-ink-faint" aria-hidden="true">&rarr;</span></a>`).join("")}
     </div>
   </header>`;
   }
@@ -873,6 +874,96 @@
     observeReveals(list);
   }
 
+  // ---- Announcements: pinned first, then newest. The first one is the lead card, the rest are rows.
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const NEW_FOR_DAYS = 14;
+  function announcementDate(item) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function isNewAnnouncement(item) {
+    const d = announcementDate(item);
+    const age = d ? (Date.now() - d.getTime()) / 864e5 : -1;
+    return age >= 0 && age < NEW_FOR_DAYS;
+  }
+  // Small dot beside "Announcements" in the menu while something recent is up.
+  function newDot(key) {
+    if (key !== "announcements" || !(SITE_DATA.announcements || []).some(isNewAnnouncement)) return "";
+    return `<span class="inline-block align-middle ml-1.5 w-1.5 h-1.5 rounded-full bg-copper"></span><span class="sr-only"> (new)</span>`;
+  }
+
+  function announcementMeta(item) {
+    const pill = "inline-flex items-center px-2.5 py-1 rounded-full font-mono text-[10.5px] uppercase tracking-[0.14em]";
+    return [
+      isNewAnnouncement(item) ? `<span class="${pill} bg-copper-tint text-copper-deep">New</span>` : "",
+      item.pinned ? `<span class="${pill} bg-ink text-paper">Pinned</span>` : "",
+      item.tag ? `<span class="${pill} border border-ink/10 text-ink-soft">${escapeHtml(item.tag)}</span>` : ""
+    ].join("");
+  }
+
+  function announcementLink(item, cls) {
+    if (!item.url) return "";
+    const external = /^https?:/i.test(item.url);
+    return `<a href="${escapeHtml(item.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""} class="btn ${cls}"><span>${escapeHtml(item.linkLabel || "Read more")}</span><span aria-hidden="true" class="${external ? "arr" : "arr-right"}">${external ? "&#8599;" : "&rarr;"}</span></a>`;
+  }
+
+  function announcementLead(item) {
+    const d = announcementDate(item);
+    const base = escapeHtml(item.image);
+    const side = item.image
+      ? `<div class="bg-ink/[0.04] flex items-center"><img src="${base}-960.webp" srcset="${base}-480.webp 480w, ${base}-960.webp 960w" sizes="(min-width: 1024px) 460px, 92vw" width="960" height="960" decoding="async" alt="${escapeHtml(item.imageAlt || "")}" class="w-full h-auto aspect-square object-cover" /></div>`
+      : "";
+    return `
+      <article class="reveal card overflow-hidden ${side ? "lg:grid lg:grid-cols-[460px_1fr]" : ""}">
+        ${side}
+        <div class="p-6 sm:p-10 lg:p-12 flex flex-col ${side ? "" : "sm:grid sm:grid-cols-[150px_1fr] sm:gap-10 lg:gap-14"}">
+          ${d ? `<time datetime="${escapeHtml(item.date)}" class="flex sm:block items-baseline gap-3 mb-6">
+            <span class="block font-serif italic text-[72px] sm:text-[104px] leading-[0.8] tracking-[-0.03em] text-copper-deep">${d.getDate()}</span>
+            <span class="block sm:mt-5 label">${MONTHS[d.getMonth()]} ${d.getFullYear()}</span>
+          </time>` : ""}
+          <div class="${d ? "" : "sm:col-span-2"}">
+            <div class="flex flex-wrap items-center gap-2 mb-5 empty:hidden">${announcementMeta(item)}</div>
+            <h2 class="text-[clamp(1.65rem,3.4vw,2.6rem)] font-medium tracking-[-0.035em] leading-[1.08] text-ink text-balance">${escapeHtml(item.title)}</h2>
+            <p class="mt-5 max-w-2xl text-[16px] sm:text-[17px] leading-relaxed text-ink-soft whitespace-pre-line">${escapeHtml(item.body)}</p>
+            ${item.url ? `<div class="mt-8">${announcementLink(item, "btn-primary")}</div>` : ""}
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function announcementRow(item, i) {
+    const d = announcementDate(item);
+    return `
+      <article class="reveal grid sm:grid-cols-[150px_1fr] gap-3 sm:gap-10 lg:gap-14 py-8 sm:py-10 border-t border-ink/10" style="--d:${i % 3}">
+        ${d ? `<time datetime="${escapeHtml(item.date)}" class="label sm:pt-2">${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}</time>` : `<span class="hidden sm:block"></span>`}
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3 empty:hidden">${announcementMeta(item)}</div>
+          <h3 class="text-[20px] sm:text-[23px] font-medium tracking-[-0.025em] leading-[1.25] text-ink text-balance">${escapeHtml(item.title)}</h3>
+          <p class="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-ink-soft whitespace-pre-line">${escapeHtml(item.body)}</p>
+          ${item.url ? `<div class="mt-5">${announcementLink(item, "px-5 py-3 border border-ink/15 bg-paper text-ink hover:border-ink/40 text-[13.5px]")}</div>` : ""}
+        </div>
+      </article>`;
+  }
+
+  function renderAnnouncements() {
+    const list = $("announcementsList");
+    if (!list) return;
+    const time = (a) => { const d = announcementDate(a); return d ? d.getTime() : 0; };
+    const items = [...(SITE_DATA.announcements || [])].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || time(b) - time(a));
+    list.innerHTML = items.length
+      ? announcementLead(items[0]) + (items.length > 1 ? `<div class="mt-10 sm:mt-14 border-b border-ink/10">${items.slice(1).map(announcementRow).join("")}</div>` : "")
+      : `
+      <div class="reveal card px-6 py-14 sm:px-12 sm:py-20 text-center">
+        <h2 class="text-[clamp(1.65rem,3.4vw,2.4rem)] font-medium tracking-[-0.035em] leading-[1.1] text-ink">No announcements yet</h2>
+        <p class="mt-4 mx-auto max-w-md text-[16px] leading-relaxed text-ink-soft text-balance">New updates will be posted here. Until then, see what is coming up.</p>
+        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+          <a href="events.html" class="btn btn-primary">Upcoming Events</a>
+          <a href="archive.html" class="btn btn-ghost">Written Archive</a>
+        </div>
+      </div>`;
+    observeReveals(list);
+  }
+
   // =========================================================================
   // QUICK ADD / EXPORT MODAL
   // =========================================================================
@@ -1021,6 +1112,9 @@
       renderWebinars();
       renderInterviews();
       renderEvents();
+      renderAnnouncements();
+      const heroLogo = $("heroLogo");
+      if (heroLogo) heroLogo.innerHTML = logoMark("dark", "logo-enter w-full h-auto");
       setupSplits();
       observeReveals(document);
       countUp();

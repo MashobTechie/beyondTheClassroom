@@ -3,7 +3,7 @@
  * SITE_DATA: EASY UPDATE HUB
  * =========================================================================
  * Every page reads from this one file. To permanently add a new LinkedIn
- * Post, Webinar, Professor Interview, or Event, paste a new object into the
+ * Post, Webinar, Professor Interview, Event, or Announcement, paste a new object into the
  * matching array below. The "Manage / Add Content" button in the footer
  * generates the exact snippet for you.
  *
@@ -229,5 +229,25 @@ const SITE_DATA = {
       description: "A two-week guided challenge where participants analyze a real Nigerian dataset, present statistical insights without jargon, and publish their first portfolio piece.",
       registrationUrl: ""
     }
-  ]
+  ],
+
+  // -------------------------------------------------------------------------
+  // 5. ANNOUNCEMENTS
+  // Order does not matter: pinned items come first, then the newest date.
+  // The first one is shown large. Anything under 14 days old is marked "New".
+  //
+  // Copy this block between the square brackets and fill it in:
+  //   {
+  //     date: "2027-01-15",          // YYYY-MM-DD
+  //     tag: "Webinar",              // optional short label
+  //     title: "Headline",
+  //     body: "The details.",
+  //     url: "https://...",          // optional button link
+  //     linkLabel: "Register",       // optional button text
+  //     pinned: false,               // optional, true keeps it on top
+  //     image: "images/posts/name",  // optional square flyer, as for posts
+  //     imageAlt: "What the flyer says"
+  //   },
+  // -------------------------------------------------------------------------
+  announcements: []
 };
