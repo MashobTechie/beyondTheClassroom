@@ -69,6 +69,21 @@ body { font-feature-settings: "ss01", "cv11"; text-rendering: optimizeLegibility
 .nav-link[aria-current="page"] { background: var(--ink); color: #fff; }
 .mobile-nav-link[aria-current="page"] { background: #fff; color: var(--wine); }
 
+/* ---------- Logo: the door swings and the arrow climbs ---------- */
+.logo-mark { display: block; overflow: visible; }
+.logo-door { transform-origin: 19.7px 64px; transition: transform .6s var(--ease); }
+.logo-arrow { transition: transform .6s var(--ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .logo-door { transform: scaleX(.62); }
+  .group:hover .logo-arrow { transform: translate(5px, -5px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lite) .logo-enter .logo-door { animation: door-open 1.1s var(--ease) .35s both; }
+  html:not(.lite) .logo-enter .logo-arrow { animation: arrow-climb 1.3s var(--ease) .8s both; }
+}
+@keyframes door-open { from { transform: scaleX(.12); } to { transform: none; } }
+@keyframes arrow-climb { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
 /* ---------- Page transitions (cross-document, progressive) ---------- */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: vt-out .22s var(--ease) both; }

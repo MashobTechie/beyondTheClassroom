@@ -28,6 +28,28 @@
   const current = (key) => (PAGE === key ? ' aria-current="page"' : "");
 
   // =========================================================================
+  // LOGO: inline SVG in separate pieces so the door and arrow can move.
+  // tone "dark" = black letters for light backgrounds, "light" = white letters for the footer.
+  // =========================================================================
+  const LOGO = {
+    letters: "M0 0L62 0C82.9 0 104.1 10.6 104.1 34.2C104.1 46.4 97.7 54.4 87.8 60.6C101.8 67.3 109.3 75.7 109.3 92L109.1 95.5C98.5 105.5 88 110.2 73.4 110.2C80.1 110.2 86.7 100.8 86.7 92.6C86.7 79.1 77.2 72.4 64.5 72.4L60.3 72.4L60.3 54.2C72.1 54.2 81.6 48.5 81.6 35.5C81.6 20.7 68.3 13.4 55 13.4L13.2 13.4L13.2 128.4L0 128.4L0 0ZM119.3 84.1C117.5 76.9 116.8 70.9 116.8 63.5C116.8 29.8 136.9 0 173 0C189.5 0 201.2 5.5 212.6 17.2L197.8 33.8C191.5 24.8 184.4 19.5 173 19.5C149.3 19.5 141.7 40.7 140.2 60.6L119.3 84.1ZM145 89.7C151.2 101.2 159 108.8 173 108.8C186.8 108.8 194.4 101.2 199.7 89.4L223.1 89.4C217.1 113.6 198 128.4 173 128.4C156.5 128.4 139 120.8 130 106.7L145 89.7Z",
+    door: "M19.7 19.6L51.8 32.5V114.4L19.7 127.7ZM44.3 67A3.45 5.6 0 1 0 44.3 78.2A3.45 5.6 0 1 0 44.3 67Z",
+    arrow: "M245.2 0.5L238.8 33.2L231 25.4L180.9 81.2L161.1 63.3L127.5 100.7C116.4 113.1 104.4 122.2 87 122.2C77.6 122.2 69.9 119.8 62 114.7C67.1 115.7 68.7 115.9 74 115.9C100.5 115.9 115.5 96.7 114 98.4L160.4 46.8L180.1 64.8L222.7 17.4L215.2 10.6L245.2 0.5Z",
+    copper: {
+      dark: [[0, "#3F2518"], [0.3, "#4C2915"], [0.6, "#80481F"], [1, "#BE7238"]],
+      light: [[0, "#8A5128"], [0.4, "#A9652F"], [1, "#DC9152"]]
+    }
+  };
+  let logoCount = 0;
+  function logoMark(tone, cls) {
+    const id = `logoCopper${++logoCount}`;
+    return `<svg aria-hidden="true" viewBox="0 0 245.2 128.4" class="logo-mark ${cls}" fill="${tone === "light" ? "#FFFFFF" : "#000000"}">
+      <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="62" y1="122" x2="245" y2="0">${LOGO.copper[tone].map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient></defs>
+      <path d="${LOGO.letters}"/><path class="logo-door" fill-rule="evenodd" d="${LOGO.door}"/><path class="logo-arrow" fill="url(#${id})" d="${LOGO.arrow}"/>
+    </svg>`;
+  }
+
+  // =========================================================================
   // SITE CHROME: header, footer, modal, toast
   // =========================================================================
   function headerHtml() {
@@ -36,10 +58,10 @@
   <header id="siteHeader" class="sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color] duration-300">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <div class="flex items-center justify-between h-[72px]">
-        <a href="index.html" class="flex items-center gap-3 group focus:outline-none"${current("home")}>
-          <div class="w-9 h-9 rounded-[10px] bg-ink text-paper flex items-center justify-center font-serif italic text-[17px] tracking-tight transition-transform duration-500 group-hover:-rotate-6">BC</div>
+        <a href="index.html" class="flex items-center gap-3 max-[359px]:gap-2 group focus:outline-none"${current("home")}>
+          ${logoMark("dark", "h-7 sm:h-8 w-auto shrink-0")}
           <div class="flex flex-col leading-tight">
-            <span class="text-ink font-semibold tracking-[0.14em] text-[12px] sm:text-[13px] uppercase">Beyond the Classroom</span>
+            <span class="text-ink font-semibold tracking-[0.14em] max-[359px]:tracking-[0.04em] text-[12px] max-[359px]:text-[11px] sm:text-[13px] uppercase whitespace-nowrap">Beyond the Classroom</span>
             <span class="text-[11.5px] text-ink-faint">Favour James</span>
           </div>
         </a>
@@ -91,8 +113,8 @@
     <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 pb-14 border-b border-white/10">
         <div class="md:col-span-7 lg:col-span-6 space-y-6">
-          <a href="index.html" class="inline-flex items-center gap-3">
-            <div class="w-10 h-10 rounded-[11px] bg-paper text-ink flex items-center justify-center font-serif italic text-lg">BC</div>
+          <a href="index.html" class="group inline-flex items-center gap-4">
+            ${logoMark("light", "h-9 w-auto shrink-0")}
             <div>
               <p class="text-paper font-semibold tracking-[0.14em] uppercase text-[13px]">Beyond the Classroom</p>
               <p class="text-[12px] text-wine-glow mt-0.5">Favour James &middot; President-Elect, ASSON University of Ibadan</p>
